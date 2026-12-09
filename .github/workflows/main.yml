@@ -1,17 +1,29 @@
-name: test
+name: Run Unit Tests
 
 on:
   push:
+    branches:
+      - '**'
+  pull_request:
+    branches: '**'
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    name: Run tests on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
     steps:
-    - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-    - uses: actions/setup-python@v5
-      with:
-        python-version: '3.12'
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
 
-    - name: Test
-      run: python3 -m unittest -v
+      - name: Run test.py
+        run: |
+          python testing.py
