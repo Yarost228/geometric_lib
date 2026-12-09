@@ -21,6 +21,8 @@ class RectangleTestCase(unittest.TestCase):
     def test_area(self):
         self.assertEqual(rectangle.area(3, 4), 12)
 
+
+
     def test_perimeter(self):
         self.assertEqual(rectangle.perimeter(3, 4), 14)
 
